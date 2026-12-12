@@ -1,23 +1,25 @@
-import os
+"""Five stars, filed from floor level, ice cube pending."""
 
-TEXT = (
-    "★★★★★ He drops an ice cube at 9 p.m., I sprint from dead sleep, "
+import os
+import pathlib
+
+_STARS = "★★★★★"
+_BODY = (
+    "He drops an ice cube at 9 p.m., I sprint from dead sleep, "
     "it slides under the fridge. The fridge keeps its promises."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
+def _publish() -> None:
+    _spot = pathlib.Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
+    _spot.mkdir(parents=True, exist_ok=True)
     try:
-        os.chmod(out_dir, 0o755)
+        os.chmod(_spot, 0o755)
     except OSError:
         pass
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(TEXT)
-    os.chmod(path, 0o644)
+    _review = _spot.joinpath("entry.txt")
+    _review.write_text(_STARS + " " + _BODY, encoding="utf-8")
+    os.chmod(_review, 0o644)
 
 
-if __name__ == "__main__":
-    main()
+_publish()
